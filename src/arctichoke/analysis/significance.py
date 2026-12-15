@@ -84,6 +84,8 @@ def find_significance(
         trend_dataset[f'{var}_residuals'],
         trend_dataset.attrs['original_time_length'],
     )
+    # Add standard error to the trend_dataset
+    trend_dataset[f'{var}_stderr'] = stderr
     # Find the standard error interval from the trend end
     interval_upper = trend_end + stderr
     interval_lower = trend_end - stderr
