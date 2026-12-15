@@ -322,5 +322,16 @@ def make_label(
             dataset_label = dataset_label.replace('Recalculated', 'RC')
             if verbose:
                 print(f"(make_label) Replaced phrase 'Recalculated' in label with 'RC'")
+    # Check whether the number of months was limited
+    if 'select_months' in dataset.attrs.keys():
+        selected_months = str(dataset.attrs['select_months'])
+        if selected_months == '[6, 7, 8, 9, 10]':
+            # Replace any instances of 'Annual' and 'Yearly' with 'Summer'
+            dataset_label = dataset_label.replace('Yearly Annual', 'Summer')
+            dataset_label = dataset_label.replace('Yearly Yearly', 'Summer')
+            dataset_label = dataset_label.replace('Annual', 'Summer')
+            dataset_label = dataset_label.replace('Yearly', 'Summer')
+            if verbose:
+                print(f"(make_label) Replaced phrase 'Annual' or 'Yearly' in label with 'Summer'")
     
     return dataset_label

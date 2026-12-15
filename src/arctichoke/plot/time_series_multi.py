@@ -203,10 +203,10 @@ def plot_multi_time_series(
             verbose=verbose
         )
         # Add y-axis label prefix
-        if call_sum_by_year:
-            this_y_axis_label = f"Yearly {this_y_axis_label}"
-        else:
-            this_y_axis_label = f"Monthly {this_y_axis_label}"
+        # if call_sum_by_year:
+        #     this_y_axis_label = f"Yearly {this_y_axis_label}"
+        # else:
+        #     this_y_axis_label = f"Monthly {this_y_axis_label}"
         # Plot the time series
         time_series_axis = plot_time_series(
             dataset,
