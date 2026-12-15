@@ -594,7 +594,7 @@ for variant_label in [
             # Reset the variables to use in `make_trend_map`
             variable_id = 'siconc'
             use_this_mask = sithick_dataset[si2mthick_var]
-            this_map_label = 'Trend in Yearly mean Conc. (thickness > 2 m) (%/yr)'
+            this_map_label = 'Trend in Summer mean Conc. (thickness > 2 m) (%/yr)'
         else:
             use_this_mask = clim_mask_dataset['siconc_clim_mask']
             this_map_label = None
@@ -867,7 +867,7 @@ for variant_label in [
             # Reset the variables to use in `make_trend_map`
             variable_id = 'siconc'
             use_this_mask = sithick_dataset[si2mthick_var]
-            this_map_label = 'Trend in Yearly mean Conc. (thickness > 2 m) (%/yr)'
+            this_map_label = 'Trend in Summer mean Conc. (thickness > 2 m) (%/yr)'
         else:
             use_this_mask = clim_mask_dataset['siconc_clim_mask']
             this_map_label = None
@@ -1214,48 +1214,31 @@ if True:
 # Skip the first axis
 i = 1
 # Only include legend on the first axis
-add_legend = True
+add_legend_label = True
 for variable_id in [
     'sispeed',
     'siconc',
-    # 'sislow',
-    # 'sipacked',
 ]:
     # Select the correct axis
     this_row = i//cols
     this_col = i%cols
     this_ax = axs[this_row, this_col]
-    if 'siconc' in variable_id:
-        print(f"variable_id: {variable_id} where sithick is > 2m")
-        # Plot the time series for sea ice concentration for thick ice
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            mask_by_sithick = True,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
-    else:
-        print(f"\nvariable_id: {variable_id}")
-        # Plot the time series
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
+    print(f"\nvariable_id: {variable_id}")
+    # Plot the time series
+    plot_axis = plot_multi_time_series(
+        this_source_id = this_model,
+        this_var = variable_id,
+        this_modification = this_modification,
+        call_sum_by_year = aggregate_yearly,
+        select_summer = only_summer,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
+        fig = fig,
+        axis = this_ax,
+        verbose = set_verbose,
+    )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 for this_version_id in [
@@ -1276,13 +1259,14 @@ for this_version_id in [
         this_version_id = this_version_id,
         call_sum_by_year = aggregate_yearly,
         select_summer = only_summer,
-        include_legend = add_legend,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
         fig = fig,
         axis = this_ax,
         verbose = set_verbose,
     )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 # Save the plot to file
@@ -1297,10 +1281,11 @@ variable_id: sispeed
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  2.40936e-04
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  4.04943e-04
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  4.24609e-04
-variable_id: siconc where sithick is > 2m
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -7.49443e-02
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -1.21773e-01
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -1.48875e-01
+
+variable_id: siconc
+(plot_time_series) Slope of `siconc_year_mean` regression line: -6.53495e-02
+(plot_time_series) Slope of `siconc_year_mean` regression line: -1.10695e-01
+(plot_time_series) Slope of `siconc_year_mean` regression line: -1.35667e-01
 
 variable id: silandfast for v20260617
 (plot_time_series) Slope of `silandfast_year_sum` regression line: -1.46268e-02
@@ -1463,48 +1448,31 @@ if True:
 # Skip the first axis
 i = 1
 # Only include legend on the first axis
-add_legend = True
+add_legend_label = True
 for variable_id in [
     'sispeed',
     'siconc',
-    # 'sislow',
-    # 'sipacked',
 ]:
     # Select the correct axis
     this_row = i//cols
     this_col = i%cols
     this_ax = axs[this_row, this_col]
-    if 'siconc' in variable_id:
-        print(f"variable_id: {variable_id} where sithick is > 2m")
-        # Plot the time series for sea ice concentration for thick ice
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            mask_by_sithick = True,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
-    else:
-        print(f"\nvariable_id: {variable_id}")
-        # Plot the time series
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
+    print(f"\nvariable_id: {variable_id}")
+    # Plot the time series
+    plot_axis = plot_multi_time_series(
+        this_source_id = this_model,
+        this_var = variable_id,
+        this_modification = this_modification,
+        call_sum_by_year = aggregate_yearly,
+        select_summer = only_summer,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
+        fig = fig,
+        axis = this_ax,
+        verbose = set_verbose,
+    )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 for this_version_id in [
@@ -1525,13 +1493,14 @@ for this_version_id in [
         this_version_id = this_version_id,
         call_sum_by_year = aggregate_yearly,
         select_summer = only_summer,
-        include_legend = add_legend,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
         fig = fig,
         axis = this_ax,
         verbose = set_verbose,
     )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 # Save the plot to file
@@ -1546,10 +1515,11 @@ variable_id: sispeed
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  3.14328e-04
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  5.99957e-04
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  7.21741e-04
-variable_id: siconc where sithick is > 2m
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -1.85276e-01
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -3.22107e-01
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -4.68885e-01
+
+variable_id: siconc
+(plot_time_series) Slope of `siconc_year_mean` regression line: -1.62090e-01
+(plot_time_series) Slope of `siconc_year_mean` regression line: -2.96469e-01
+(plot_time_series) Slope of `siconc_year_mean` regression line: -4.59905e-01
 
 variable id: silandfast for v20260617
 (plot_time_series) Slope of `silandfast_year_sum` regression line: -6.36820e-03
@@ -1711,48 +1681,31 @@ if True:
 # Skip the first axis
 i = 1
 # Only include legend on the first axis
-add_legend = True
+add_legend_label = True
 for variable_id in [
     'sispeed',
     'siconc',
-    # 'sislow',
-    # 'sipacked',
 ]:
     # Select the correct axis
     this_row = i//cols
     this_col = i%cols
     this_ax = axs[this_row, this_col]
-    if 'siconc' in variable_id:
-        print(f"variable_id: {variable_id} where sithick is > 2m")
-        # Plot the time series for sea ice concentration for thick ice
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            mask_by_sithick = True,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
-    else:
-        print(f"\nvariable_id: {variable_id}")
-        # Plot the time series
-        plot_axis = plot_multi_time_series(
-            this_source_id = this_model,
-            this_var = variable_id,
-            this_modification = this_modification,
-            call_sum_by_year = aggregate_yearly,
-            select_summer = only_summer,
-            include_legend = add_legend,
-            fig = fig,
-            axis = this_ax,
-            verbose = set_verbose,
-        )
+    print(f"\nvariable_id: {variable_id}")
+    # Plot the time series
+    plot_axis = plot_multi_time_series(
+        this_source_id = this_model,
+        this_var = variable_id,
+        this_modification = this_modification,
+        call_sum_by_year = aggregate_yearly,
+        select_summer = only_summer,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
+        fig = fig,
+        axis = this_ax,
+        verbose = set_verbose,
+    )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 for this_version_id in [
@@ -1773,13 +1726,14 @@ for this_version_id in [
         this_version_id = this_version_id,
         call_sum_by_year = aggregate_yearly,
         select_summer = only_summer,
-        include_legend = add_legend,
+        add_lgd_label = add_legend_label,
+        label_stderr = True,
         fig = fig,
         axis = this_ax,
         verbose = set_verbose,
     )
     # Only include legend on the first axis
-    add_legend = False
+    add_legend_label = False
     i += 1
 
 # Save the plot to file
@@ -1794,10 +1748,11 @@ variable_id: sispeed
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  3.57291e-04
 (plot_time_series) Slope of `sispeed_year_mean` regression line: -5.49426e-05
 (plot_time_series) Slope of `sispeed_year_mean` regression line:  9.62230e-04
-variable_id: siconc where sithick is > 2m
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -2.32762e-01
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line:  1.14792e-01
-(plot_time_series) Slope of `siconc_si2mthick_year_mean` regression line: -6.62753e-01
+
+variable_id: siconc
+(plot_time_series) Slope of `siconc_year_mean` regression line: -2.16005e-01
+(plot_time_series) Slope of `siconc_year_mean` regression line:  6.98471e-02
+(plot_time_series) Slope of `siconc_year_mean` regression line: -6.19737e-01
 
 variable id: silandfast for v20260617
 (plot_time_series) Slope of `silandfast_year_sum` regression line: -1.24325e-02
