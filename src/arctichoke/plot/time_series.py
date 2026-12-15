@@ -7,6 +7,7 @@ import numpy as np
 import xarray as xr
 
 from arctichoke.analysis import trend_in_time
+from arctichoke.analysis.significance import find_significance 
 from arctichoke.dataset import get_date_type, get_epoch_times
 import arctichoke.params as sps
 from arctichoke.plot.labels_and_titles import make_title, make_label
@@ -24,7 +25,9 @@ def plot_time_series(
     line_clr: str = None,
     line_style: str = '--',
     include_legend: bool = True,
+    add_lgd_label: bool = True,
     label_reg: bool = False,
+    label_stderr: bool = False,
     fig: Figure = None,
     axis: Axes = None,
     save_as: str = None,
@@ -75,8 +78,14 @@ def plot_time_series(
         include_legend : `bool`, optional
             Whether or not to add the legend to the axis.
             Default is `True`.
+        add_lgd_label : `bool`, optional
+            Whether to include `lgd_label` in the legend label.
+            Default is `True`.
         label_reg : `bool`, optional
             Whether or not to add the regression equation to the legend.
+            Default is `False`.
+        label_stderr : `bool`, optional
+            Whether or not to add the regression standard error to the legend.
             Default is `False`.
         fig : `None`, `matplotlib.figure.Figure`, optional
             If not `None`, this is the pre-existing figure on which to plot the map.
@@ -173,8 +182,12 @@ def plot_time_series(
         raise TypeError(f"(plot_time_series) `line_style` must be a string. Got type: {type(line_style)}")
     if not isinstance(include_legend, bool):
         raise TypeError(f"(plot_time_series) `include_legend` must be a `bool`. Got type: {type(include_legend)}")
+    if not isinstance(add_lgd_label, bool):
+        raise TypeError(f"(plot_time_series) `add_lgd_label` must be a `bool`. Got type: {type(add_lgd_label)}")
     if not isinstance(label_reg, bool):
         raise TypeError(f"(plot_time_series) `label_reg` must be a `bool`. Got type: {type(label_reg)}")
+    if not isinstance(label_stderr, bool):
+        raise TypeError(f"(plot_time_series) `label_stderr` must be a `bool`. Got type: {type(label_stderr)}")
     if not isinstance(fig, (str, (type(None), Figure))):
         raise TypeError(f"(make_cartopy_map) `fig` must be `None` or `matplotlib.figure.Figure`. Got type: {type(fig)}")
     if not isinstance(axis, (str, (type(None), Axes))):
@@ -224,6 +237,8 @@ def plot_time_series(
     if test == True:
         return dataset
 
+    if add_lgd_label == False:
+        lgd_label = None
     # Plot the time series
     time_series_axis = dataset.plot(
         ax = axis,
@@ -268,6 +283,21 @@ def plot_time_series(
         if label_reg:
             # Format the label
             reg_label = f"{str(reg_m)[:6]}x+{str(reg_b)[:6]}"
+        else:
+            reg_label = None
+        if label_stderr:
+            # Find the significance
+            trend_dataset = find_significance(
+                dataset,
+                regressions,
+                variable_id,
+                x_var,
+                verbose = verbose,
+            )
+            # Format the label in exponential notation
+            reg_label = r"$\sigma_{\bar{x}}=$" + f"{float(trend_dataset[f'{variable_id}_stderr'].values):0.2e}"
+            # Remove exponent if it is zero
+            reg_label = reg_label.replace('e+00', '')
         else:
             reg_label = None
         # Plot the regression line
