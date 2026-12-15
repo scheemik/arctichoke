@@ -1,7 +1,7 @@
 import numpy as np
 import xarray as xr
 
-from arctichoke.analysis import find_standard_error, trend_in_time, make_mask
+from arctichoke.analysis import find_standard_error, make_mask
 from arctichoke.dataset import get_variable_name
 
 def find_significance(
@@ -101,18 +101,32 @@ def find_significance(
     numpy_int32_min = np.iinfo(np.int32).min
     val_inside_range = 0
     val_outside_range = 1
-    # Mask out trends that aren't significant below the threshold
-    trend_sig_dataset = make_mask(
-        trend_dataset,
-        var = f'{var}_significance_test',
-        mask_var_name = f'{var}_trends_sig',
-        mask_this_range = [numpy_int32_min, 0],
-        val_inside_range = val_inside_range,
-        val_outside_range = val_outside_range,
-        verbose = verbose,
-    )
-    # Add the trend significance to the trend dataset
-    trend_dataset[f'{var}_trends_sig'] = trend_sig_dataset[f'{var}_trends_sig']
+    
+    # Check whether the dataset has dimensions or not
+    if len(trend_dataset.sizes) == 0:
+        # This dataset has just one value per variable
+        # Find out whether the significance test value is positive or negative
+        if trend_dataset[f'{var}_significance_test'] < 0:
+            # Not significant
+            trend_significance = val_inside_range
+        else:
+            # Significant
+            trend_significance = val_outside_range
+        # Add the trend significance to the trend dataset
+        trend_dataset[f'{var}_trends_sig'] = trend_significance
+    else:
+        # Mask out trends that aren't significant below the threshold
+        trend_sig_dataset = make_mask(
+            trend_dataset,
+            var = f'{var}_significance_test',
+            mask_var_name = f'{var}_trends_sig',
+            mask_this_range = [numpy_int32_min, 0],
+            val_inside_range = val_inside_range,
+            val_outside_range = val_outside_range,
+            verbose = verbose,
+        )
+        # Add the trend significance to the trend dataset
+        trend_dataset[f'{var}_trends_sig'] = trend_sig_dataset[f'{var}_trends_sig']
 
     # Get the long name of the original dataset, if available
     try:
