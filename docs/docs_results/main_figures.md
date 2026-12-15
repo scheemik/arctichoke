@@ -7,16 +7,16 @@ For details on how each of the plotting functions used were developed, see the A
 ## Contents
 
 - [Preparation](#preparation)
+- [Figures of monthly time series for specific regions](#figures-of-monthly-time-series-for-specific-regions)
+    - [Figure 1: QEI West](#figure-1-qei-west)
 - [Figures of climatology maps](#figures-of-climatology-maps)
-    - [Figure 1](#figure-1)
     - [Figure 2](#figure-2)
-- [Figures of trend maps](#figures-of-trend-maps)
     - [Figure 3](#figure-3)
+- [Figures of trend maps](#figures-of-trend-maps)
     - [Figure 4](#figure-4)
     - [Figure 5](#figure-5)
     - [Figure 6](#figure-6)
-- [Figures of monthly time series for specific regions](#figures-of-monthly-time-series-for-specific-regions)
-    - [Figure 7: QEI West](#figure-7-qei-west)
+    - [Figure 7](#figure-7)
 - [Figures of trends in specific regions](#figures-of-trends-in-specific-regions)
     - [Figure 8: QEI West](#figure-8-qei-west)
     - [Figure 9: Parry Channel](#figure-9-parry-channel)
@@ -53,10 +53,116 @@ Attributes:
 
 ---
 
+## Figures of monthly time series for specific regions
+[back to top](#main-text-figures)
+
+### Figure 1: QEI West
+[back to top](#main-text-figures)
+
+I will plot time series of the data on a monthly basis to show the variability over time in the QEI West region.
+To make this plot of monthly time series focused, I'll only include sea ice speed, concentration, and landfast ice over the first 20 years of the historical experiment.
+The code below takes about two and a half minutes to run on my laptop.
+```python
+import matplotlib.pyplot as plt
+
+from arctichoke.plot.time_series_multi import plot_multi_time_series
+
+# Set up Figure
+plt.rcParams["figure.figsize"] = [12, 11]
+rows = 3
+cols = 1
+fig, axs = plt.subplots(rows, cols, squeeze=False)
+
+this_model = 'EC-Earth3P-HR'
+this_modification = 'trim_QW_'
+x_limits = ['1949-12-12', '1970-01-01']
+set_verbose = False
+
+i = 0
+# Only include title and legend on the first axis
+time_series_title = None
+add_legend = True
+for variable_id in [
+    'sispeed',
+    'siconc',
+]:
+    print(f"\nvariable_id: {variable_id}")
+    # Select the correct axis
+    this_row = i//cols
+    this_col = i%cols
+    this_ax = axs[this_row, this_col]
+    # Plot the time series
+    plot_axis = plot_multi_time_series(
+        this_source_id = this_model,
+        this_var = variable_id,
+        this_modification = this_modification,
+        add_regression = False,
+        call_sum_by_year = False,
+        select_summer = False,
+        plt_title = time_series_title,
+        include_legend = add_legend,
+        xlims = x_limits,
+        fig = fig,
+        axis = this_ax,
+        verbose = set_verbose,
+    )
+    # Only include title and legend on the first axis
+    time_series_title = ''
+    add_legend = False
+    i += 1
+
+for this_version_id in [
+    'v20260617',
+    # 'with_sispeed_clim',
+    # 'with_siconc_clim',
+]:
+    print(f"\nvariable id: silandfast for {this_version_id}")
+    # Select the correct axis
+    this_row = i//cols
+    this_col = i%cols
+    this_ax = axs[this_row, this_col]
+    # Plot the time series
+    plot_axis = plot_multi_time_series(
+        this_source_id = this_model,
+        this_var = 'silandfast',
+        this_modification = this_modification,
+        this_version_id = this_version_id,
+        add_regression = False,
+        call_sum_by_year = False,
+        select_summer = False,
+        plt_title = time_series_title,
+        include_legend = add_legend,
+        xlims = x_limits,
+        fig = fig,
+        axis = this_ax,
+        verbose = set_verbose,
+    )
+    # Only include title and legend on the first axis
+    time_series_title = ''
+    add_legend = False
+    i += 1
+
+# Save the plot to file
+plt.savefig('docs/docs_results/main_figures-img/Figure_1.png', dpi=200, bbox_inches='tight')
+
+plt.show()
+```
+```console
+
+variable_id: sispeed
+
+variable_id: siconc
+
+variable id: silandfast for v20260617
+```
+![Figure_1.png](main_figures-img/Figure_1.png)
+
+---
+
 ## Figures of climatology maps
 [back to top](#main-text-figures)
 
-### Figure 1
+### Figure 2
 [back to top](#main-text-figures)
 
 This figure will include subplots of climatologies (1950-1969) of sea ice thickness, speed, concentration, and concentration where sea ice thickness is greater than 2 meters for variant 1, `r1i1p2f1`, of `EC-Earth3P-HR`.
@@ -208,13 +314,13 @@ if len(set(axis_titles)) == 1:
     fig.suptitle(axis_titles[0])
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_1.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_2.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
-![Figure_1.png](main_figures-img/Figure_1.png)
+![Figure_2.png](main_figures-img/Figure_2.png)
 
-### Figure 2
+### Figure 3
 [back to top](#main-text-figures)
 
 This figure will include subplots of climatologies (1950-1969) of slow ice, packed ice, and landfast ice for variant 1, `r1i1p2f1`, of `EC-Earth3P-HR`. 
@@ -363,7 +469,7 @@ for variant_label in [
 axs[1,1].remove()
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_2.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_3.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
@@ -372,14 +478,14 @@ Now plotting sislow
 Now plotting sipacked
 Now plotting silandfast
 ```
-![Figure_2.png](main_figures-img/Figure_2.png)
+![Figure_3.png](main_figures-img/Figure_3.png)
 
 ---
 
 ## Figures of trend maps
 [back to top](#main-text-figures)
 
-### Figure 3
+### Figure 4
 [back to top](#main-text-figures)
 
 This figure will include subplots of trend maps (1950-2014) of sea ice thickness, speed, concentration, and concentration where sea ice thickness is greater than 2 meters for variant 1, `r1i1p2f1`, of `EC-Earth3P-HR`.
@@ -516,7 +622,7 @@ for variant_label in [
         i += 1
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_3.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_4.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
@@ -526,9 +632,9 @@ Now plotting sispeed
 Now plotting siconc
 Now plotting si2mthick
 ```
-![Figure_3.png](main_figures-img/Figure_3.png)
+![Figure_4.png](main_figures-img/Figure_4.png)
 
-### Figure 4
+### Figure 5
 [back to top](#main-text-figures)
 
 This figure will include subplots of trend maps (1950-2014) of slow ice, packed ice, landfast ice, landfast ice using the climatology of slow ice, and landfast ice using the climatology of packed ice for variant 1, `r1i1p2f1`, for `EC-Earth3P-HR`.
@@ -639,7 +745,7 @@ for variant_label in [
         i += 1
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_4.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_5.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
@@ -650,9 +756,9 @@ Now plotting silandfast for v20260617
 Now plotting silandfast for with_siconc_clim
 Now plotting silandfast for with_sispeed_clim
 ```
-![Figure_4.png](main_figures-img/Figure_4.png)
+![Figure_5.png](main_figures-img/Figure_5.png)
 
-### Figure 5
+### Figure 6
 [back to top](#main-text-figures)
 
 This figure will include subplots of trend maps (1950-2014) of sea ice thickness, speed, concentration, and concentration where sea ice thickness is greater than 2 meters for variant 2, `r2i1p2f1`, of `EC-Earth3P-HR`.
@@ -789,7 +895,7 @@ for variant_label in [
         i += 1
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_5.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_6.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
@@ -799,9 +905,9 @@ Now plotting sispeed
 Now plotting siconc
 Now plotting si2mthick
 ```
-![Figure_5.png](main_figures-img/Figure_5.png)
+![Figure_6.png](main_figures-img/Figure_6.png)
 
-### Figure 6
+### Figure 7
 [back to top](#main-text-figures)
 
 This figure will include subplots of trend maps (1950-2014) of slow ice, packed ice, landfast ice, landfast ice using the climatology of slow ice, and landfast ice using the climatology of packed ice for variant 2, `r2i1p2f1`, of `EC-Earth3P-HR`.
@@ -913,7 +1019,7 @@ for variant_label in [
         i += 1
 
 # Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_6.png', dpi=200, bbox_inches='tight')
+plt.savefig('docs/docs_results/main_figures-img/Figure_7.png', dpi=200, bbox_inches='tight')
 
 plt.show()
 ```
@@ -923,112 +1029,6 @@ Now plotting sipacked
 Now plotting silandfast for v20260617
 Now plotting silandfast for with_siconc_clim
 Now plotting silandfast for with_sispeed_clim
-```
-![Figure_6.png](main_figures-img/Figure_6.png)
-
----
-
-## Figures of monthly time series for specific regions
-[back to top](#main-text-figures)
-
-### Figure 7: QEI West
-[back to top](#main-text-figures)
-
-I will plot time series of the data on a monthly basis to show the variability over time in the QEI West region.
-To make this plot of monthly time series focused, I'll only include sea ice speed, concentration, and landfast ice over the first 20 years of the historical experiment.
-The code below takes about two and a half minutes to run on my laptop.
-```python
-import matplotlib.pyplot as plt
-
-from arctichoke.plot.time_series_multi import plot_multi_time_series
-
-# Set up Figure
-plt.rcParams["figure.figsize"] = [12, 11]
-rows = 3
-cols = 1
-fig, axs = plt.subplots(rows, cols, squeeze=False)
-
-this_model = 'EC-Earth3P-HR'
-this_modification = 'trim_QW_'
-x_limits = ['1949-12-12', '1970-01-01']
-set_verbose = False
-
-i = 0
-# Only include title and legend on the first axis
-time_series_title = None
-add_legend = True
-for variable_id in [
-    'sispeed',
-    'siconc',
-]:
-    print(f"\nvariable_id: {variable_id}")
-    # Select the correct axis
-    this_row = i//cols
-    this_col = i%cols
-    this_ax = axs[this_row, this_col]
-    # Plot the time series
-    plot_axis = plot_multi_time_series(
-        this_source_id = this_model,
-        this_var = variable_id,
-        this_modification = this_modification,
-        add_regression = False,
-        call_sum_by_year = False,
-        select_summer = False,
-        plt_title = time_series_title,
-        include_legend = add_legend,
-        xlims = x_limits,
-        fig = fig,
-        axis = this_ax,
-        verbose = set_verbose,
-    )
-    # Only include title and legend on the first axis
-    time_series_title = ''
-    add_legend = False
-    i += 1
-
-for this_version_id in [
-    'v20260617',
-    # 'with_sispeed_clim',
-    # 'with_siconc_clim',
-]:
-    print(f"\nvariable id: silandfast for {this_version_id}")
-    # Select the correct axis
-    this_row = i//cols
-    this_col = i%cols
-    this_ax = axs[this_row, this_col]
-    # Plot the time series
-    plot_axis = plot_multi_time_series(
-        this_source_id = this_model,
-        this_var = 'silandfast',
-        this_modification = this_modification,
-        this_version_id = this_version_id,
-        add_regression = False,
-        call_sum_by_year = False,
-        select_summer = False,
-        plt_title = time_series_title,
-        include_legend = add_legend,
-        xlims = x_limits,
-        fig = fig,
-        axis = this_ax,
-        verbose = set_verbose,
-    )
-    # Only include title and legend on the first axis
-    time_series_title = ''
-    add_legend = False
-    i += 1
-
-# Save the plot to file
-plt.savefig('docs/docs_results/main_figures-img/Figure_7.png', dpi=200, bbox_inches='tight')
-
-plt.show()
-```
-```console
-
-variable_id: sispeed
-
-variable_id: siconc
-
-variable id: silandfast for v20260617
 ```
 ![Figure_7.png](main_figures-img/Figure_7.png)
 
@@ -1386,7 +1386,7 @@ for variant_label in [
     )
     display(this_map)
 ```
-![Figure_9a_hvplot.png]
+![Figure_9a_hvplot.png](main_figures-img/Figure_9a_hvplot.png)
 
 Next, I'll make a figure like I did for QEI West above, including a regional map using Cartopy, as well as time series of yearly-aggregates for certain variables.
 The below code takes about four minutes to run on my laptop.
