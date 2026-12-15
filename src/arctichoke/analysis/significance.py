@@ -12,10 +12,11 @@ def find_significance(
     verbose: bool = False,
     **kwargs,
 ):
-    """ Sum a dataset by year along the time axis.
+    """ Find whether the trends in a dataset are significant.
 
-        Groups the dataset by year and sums each year.
-        This results in one time step for each year in the given dataset.
+        Calculates the standard error for each trend and compares that to the original data.
+        Find the range of values one standard error above and below the value at the end of the time series.
+        If the value of the trend at the beginning of the time series falls outside of that range, mark that trend as significant. 
 
         Parameters
         ----------
