@@ -59,6 +59,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 RUN /workspace/.cvenv/bin/python - <<'EOF'
 import cartopy.io.shapereader as shp
 shp.natural_earth(resolution='110m', category='physical', name='coastline')
+shp.natural_earth(resolution='50m', category='physical', name='coastline')
+shp.natural_earth(resolution='10m', category='physical', name='coastline')
 EOF
 
 # Set up the `esgpull` install
